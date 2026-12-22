@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ПОСТМАСТЕР — контент-помощник для малого бизнеса">
+<title>ПОСТМАСТЕР — контент для бизнеса</title>
+<style>
+:root{--bg:#0b1020;--panel:#141c31;--panel2:#1a2540;--text:#f4f6fb;--muted:#a9b4ca;--line:#2a3857;--accent:#8b9cff;--accent2:#b8c2ff;--good:#74d7b0;--warn:#ffd27a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% -10%,#293565 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:#11172b;font-weight:750}button.secondary{background:#263451;color:var(--text);border:1px solid var(--line)}button.ghost{background:transparent;color:var(--accent2);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.wrap{max-width:1180px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:26px}.brand{font-size:21px;font-weight:900;letter-spacing:.04em}.brand span{color:var(--accent)}.tag{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:5px 9px;border-radius:99px}
+.hero{padding:26px 0 20px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;max-width:780px;margin:0 0 12px}.hero p{color:var(--muted);max-width:680px;margin:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:#17213a;color:var(--muted);border:1px solid var(--line)}.tab.active{background:var(--accent);color:#11172b}
+.grid{display:grid;grid-template-columns: minmax(0,1.05fr) minmax(0,1.2fr);gap:16px}.card{background:linear-gradient(145deg,var(--panel),#11192b);border:1px solid var(--line);border-radius:18px;padding:19px;min-width:0}.card h2,.card h3{margin:0 0 13px}.muted{color:var(--muted)}label{display:block;color:#d9e0ef;font-size:13px;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#0d1528;color:var(--text);outline:none}textarea{min-height:84px;resize:vertical}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.small{font-size:12px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 9px;color:var(--muted);font-size:12px}.result{white-space:pre-wrap;background:#0d1528;border:1px solid var(--line);padding:14px;border-radius:13px;min-height:110px}.result + .row{margin-top:9px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#0d1528;padding:13px;border:1px solid var(--line);border-radius:13px}.stat b{display:block;font-size:23px}.list{display:grid;gap:9px}.item{padding:12px;border:1px solid var(--line);border-radius:12px;background:#101a2e}.item strong{display:block;margin-bottom:4px}.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.price{font-size:28px;font-weight:900;margin:7px 0}.feature{color:var(--muted);font-size:13px;margin:5px 0}.notice{border-left:3px solid var(--warn);padding:10px 12px;background:#29251b;border-radius:8px;color:#f5dfb6;font-size:13px}.success{color:var(--good)}.hide{display:none!important}.footer{color:var(--muted);font-size:12px;padding:25px 0 8px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{min-height:72px;padding:8px;border:1px solid var(--line);border-radius:10px;background:#0e172a;font-size:12px}.day b{display:block;color:var(--accent2);margin-bottom:4px}.empty{color:#71809d}@media(max-width:780px){.grid{grid-template-columns:1fr}.pricing{grid-template-columns:1fr}.wrap{padding:15px}.top{align-items:flex-start}.stats{grid-template-columns:1fr 1fr}.calendar{grid-template-columns:repeat(2,1fr)}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><div class="brand">ПОСТ<span>МАСТЕР</span></div><div class="row" style="flex:0"><span class="tag">Бета · локальная версия</span><button class="ghost" id="resetBtn">Сбросить данные</button></div></header>
+<section class="hero"><h1>Контент для бизнеса — <span style="color:var(--accent2)">без долгих раздумий.</span></h1><p>Создавай идеи публикаций, тексты и контент-план для небольшого бизнеса. Данные сохраняются в этом браузере.</p></section>
+<nav class="tabs">
+<button class="tab active" data-tab="create">Создать контент</button><button class="tab" data-tab="calendar">План на 30 дней</button><button class="tab" data-tab="library">Мои материалы</button><button class="tab" data-tab="plans">Тарифы</button>
+</nav>
+<section id="create" class="grid">
+<div class="card"><h2>Параметры бизнеса</h2>
+<label>Ниша</label><select id="niche"><option>Салон красоты</option><option>Кафе или ресторан</option><option>Магазин</option><option>Автосервис</option><option>Строительство и ремонт</option><option>Фитнес</option><option>Обучение</option><option>Другое</option></select>
+<label>Название бизнеса</label><input id="business" placeholder="Например, Студия Лаванда">
+<label>Что продвигаем?</label><input id="offer" placeholder="Например, маникюр, доставка обедов">
+<label>Кто ваш клиент?</label><input id="audience" placeholder="Например, женщины 25–45 лет">
+<div class="row"><div><label>Площадка</label><select id="platform"><option>VK</option><option>Telegram</option><option>Универсально</option></select></div><div><label>Стиль</label><select id="tone"><option>Дружелюбный</option><option>Экспертный</option><option>Премиальный</option><option>С юмором</option></select></div></div>
+<label>Акция или важная деталь (необязательно)</label><input id="promo" placeholder="Например, скидка 10% до воскресенья">
+<div class="row" style="margin-top:17px"><button id="generate">Создать 12 публикаций</button><button class="secondary" id="ideas">5 рекламных идей</button></div>
+<p class="muted small">Генератор работает без внешнего AI и API: это шаблонный MVP. Не вводите персональные данные клиентов.</p></div>
+<div class="card"><div class="row"><h2 style="margin:0">Результат</h2><span class="pill" id="counter">0 материалов</span></div><div id="output" class="list" style="margin-top:14px"><div class="empty">Заполни параметры и нажми «Создать 12 публикаций».</div></div></div>
+</section>
+<section id="calendar" class="card hide"><div class="row"><div><h2>Контент-план на 30 дней</h2><p class="muted small">Черновой план с чередованием форматов. Можно экспортировать.</p></div><button id="exportCalendar">Экспорт плана TXT</button></div><div id="calendarGrid" class="calendar"></div></section>
+<section id="library" class="card hide"><div class="row"><div><h2>Мои материалы</h2><p class="muted small">Сохранённые генерации в этом браузере.</p></div><button class="secondary" id="exportAll">Скачать всё TXT</button></div><div id="saved" class="list"></div></section>
+<section id="plans" class="hide">
+<div class="card"><h2>Тарифы ПОСТМАСТЕРА</h2><p class="muted">Цены — тестовая модель для проверки спроса, платежи пока не подключены.</p>
+<div class="pricing">
+<div class="item"><span class="pill">Старт</span><div class="price">0 ₽</div><div class="feature">12 шаблонных публикаций за запуск</div><div class="feature">План на 30 дней</div><div class="feature">Экспорт TXT</div><button class="secondary" disabled>Текущая версия</button></div>
+<div class="item" style="border-color:var(--accent)"><span class="pill">Для самозанятых</span><div class="price">499 ₽<span class="small muted"> / мес.</span></div><div class="feature">AI-генерация и расширенные форматы</div><div class="feature">Сохранение проектов в аккаунте</div><div class="feature">Шаблоны ответов клиентам</div><button class="secondary" disabled>Скоро</button></div>
+<div class="item"><span class="pill">Для команды</span><div class="price">1 490 ₽<span class="small muted"> / мес.</span></div><div class="feature">Несколько брендов и проектов</div><div class="feature">Командный доступ</div><div class="feature">Экспорт и планирование</div><button class="secondary" disabled>Скоро</button></div>
+</div><div class="notice" style="margin-top:16px">Оплата пока не принимается. Не размещайте обещание активной подписки до подключения платёжного провайдера, публичной оферты, политики обработки данных и проверки сценария возвратов.</div>
+</div></section>
+<footer class="footer">ПОСТМАСТЕР · MVP. Хранение материалов — только в локальном браузере. При очистке данных браузера сохранённые материалы могут исчезнуть.</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let saved=JSON.parse(localStorage.getItem('pm_saved')||'[]'), latest=[];
+const topics=['Знакомство с брендом','Полезный совет','Частый вопрос клиента','История или кейс','Разбор ошибки','Презентация услуги','Миф и правда','Закулисье бизнеса','Отзывы и доверие','Ответ на возражение','Акция или предложение','Призыв записаться'];
+const templates=[
+(n,o,a)=>`Познакомьтесь с ${n.toLowerCase()}! Мы помогаем ${a||'нашим клиентам'} получать отличный результат. Сегодня рассказываем, почему стоит обратить внимание на ${o||'наши услуги'}. Напишите нам — подскажем, с чего начать.`,
+(n,o)=>`Полезный совет: выбирая ${o||'услугу'}, обращайте внимание не только на цену, но и на качество, опыт и понятные условия. Сохраните этот пост, чтобы не потерять.`,
+(n,o)=>`Нас часто спрашивают: «Как выбрать ${o||'подходящую услугу'}?» Начните с цели и ожидаемого результата. Если сомневаетесь — задайте вопрос в сообщениях, поможем разобраться.`,
+(n,o)=>`Небольшая история из нашей практики: хороший результат начинается с внимательного отношения к деталям. Именно поэтому в работе с ${o||'каждым заказом'} мы уделяем внимание каждому этапу.`,
+(n,o)=>`Одна из частых ошибок — выбирать ${o||'услугу'} только по красивой картинке или самой низкой цене. Уточняйте состав, сроки и гарантии. Осознанный выбор экономит время и силы.`,
+(n,o)=>`Что входит в ${o||'нашу услугу'}? Мы заранее обсуждаем задачу, предлагаем подходящий вариант и объясняем этапы работы. Напишите нам, чтобы узнать подробности.`,
+(n,o)=>`Миф: качественный ${o||'сервис'} обязательно должен быть сложным. На практике всё проще: понятная консультация, прозрачные условия и внимание к вашему запросу.`,
+(n)=>`За каждым результатом стоит команда. Показываем немного нашей повседневной работы: подготовка, внимание к деталям и забота о клиентах. Спасибо, что выбираете нас!`,
+()=>`Ваше мнение помогает нам становиться лучше. Если уже обращались к нам, поделитесь впечатлением в комментариях или личных сообщениях. Мы внимательно читаем каждый отзыв.`,
+(n,o)=>`Не уверены, подойдёт ли вам ${o||'наша услуга'}? Это нормально. Расскажите, какой результат хотите получить, — мы честно объясним возможные варианты.`,
+(n,o,a,p)=>p?`Специальное предложение: ${p}. Уточните условия и свободные даты в сообщениях. Будем рады помочь!`:`Планируете ${o||'покупку или услугу'}? Напишите нам сегодня — расскажем о доступных вариантах и поможем выбрать.`,
+(n,o)=>`Готовы попробовать ${o||'нашу услугу'}? Напишите в сообщения слово «ХОЧУ» — ответим на вопросы и расскажем, как записаться.`
+];
+function data(){return {n:$('niche').value,b:$('business').value.trim()||'Наш бизнес',o:$('offer').value.trim()||'наши услуги',a:$('audience').value.trim(),p:$('promo').value.trim(),platform:$('platform').value,t:$('tone').value}}
+function build(){let d=data();latest=topics.map((topic,i)=>({title:`${i+1}. ${topic}`,text:templates[i](d.n,d.o,d.a,d.p)+`\n\n${d.b} · ${d.platform}.`,topic}));renderOutput(latest);saveBatch('Публикации',latest)}
+function renderOutput(items){$('output').innerHTML='';$('counter').textContent=items.length+' материалов';items.forEach((x,i)=>{let el=document.createElement('div');el.className='item';let safe=document.createElement('div');safe.textContent=x.text;el.innerHTML=`<strong>${x.title}</strong>`;el.appendChild(safe);let bar=document.createElement('div');bar.className='row';bar.style.marginTop='9px';let copy=document.createElement('button');copy.className='secondary';copy.textContent='Копировать';copy.onclick=()=>navigator.clipboard?.writeText(x.text).then(()=>copy.textContent='Скопировано');let keep=document.createElement('button');keep.className='ghost';keep.textContent='Сохранить';keep.onclick=()=>{saveBatch(x.title,[x]);keep.textContent='Сохранено'};bar.append(copy,keep);el.append(bar);$('output').append(el)})}
+function saveBatch(title,items){saved.unshift({title,date:new Date().toLocaleString('ru-RU'),items});saved=saved.slice(0,60);localStorage.setItem('pm_saved',JSON.stringify(saved));renderSaved()}
+function renderSaved(){$('saved').innerHTML=saved.length?'':'<p class="empty">Пока ничего не сохранено.</p>';saved.forEach((batch,i)=>{let el=document.createElement('div');el.className='item';el.innerHTML=`<strong>${batch.title}</strong><span class="muted small">${batch.date} · ${batch.items.length} шт.</span>`;let b=document.createElement('button');b.className='secondary';b.textContent='Экспорт';b.onclick=()=>download(batch.title+'.txt',batch.items.map(x=>x.title+'\n'+x.text).join('\n\n'));el.append(b);$('saved').append(el)})}
+function download(name,txt){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([txt],{type:'text/plain;charset=utf-8'}));a.href=u;a.download=name.replace(/[\\/:*?"<>|]/g,'_');a.click();URL.revokeObjectURL(u)}
+function calendarText(){let d=data();return Array.from({length:30},(_,i)=>`${i+1} день — ${topics[i%topics.length]}\nИдея: ${templates[i%templates.length](d.n,d.o,d.a,d.p)}\n`).join('\n')}
+function renderCalendar(){let g=$('calendarGrid');g.innerHTML='';for(let i=1;i<=30;i++){let el=document.createElement('div');el.className='day';el.innerHTML=`<b>День ${i}</b>${topics[(i-1)%topics.length]}`;g.append(el)}}
+function ideas(){let d=data(), arr=[`Покажите процесс оказания услуги «${d.o}» в коротком видео.`,`Сделайте серию «3 вопроса, которые нам задают чаще всего».`,`Предложите подписчикам выбрать один из двух вариантов и объяснить выбор.`,`Опубликуйте отзыв клиента с его разрешения и кратким контекстом.`,d.p?`Расскажите об акции: ${d.p}`:'Запустите ограниченное по времени предложение и объясните его условия.'];latest=arr.map((text,i)=>({title:`Рекламная идея ${i+1}`,text}));renderOutput(latest);saveBatch('Рекламные идеи',latest)}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['create','calendar','library','plans'].forEach(id=>$(id).classList.toggle('hide',id!==b.dataset.tab));if(b.dataset.tab==='calendar')renderCalendar();if(b.dataset.tab==='library')renderSaved()});
+$('generate').onclick=build;$('ideas').onclick=ideas;$('exportCalendar').onclick=()=>download('контент-план-30-дней.txt',calendarText());$('exportAll').onclick=()=>download('мои-материалы.txt',saved.map(x=>x.title+'\n'+x.items.map(y=>y.text).join('\n')).join('\n\n---\n\n'));
+$('resetBtn').onclick=()=>{if(confirm('Удалить все сохранённые материалы из этого браузера?')){localStorage.removeItem('pm_saved');saved=[];renderSaved()}};renderSaved();
+</script></body></html>
